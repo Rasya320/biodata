@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profil — Nama Kamu</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#e6eef6;background:linear-gradient(180deg,#071029 0%, #061018 60%);} 
+    .wrap{max-width:980px;margin:40px auto;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    header{display:flex;gap:18px;align-items:center}
+    .avatar{width:128px;height:128px;border-radius:16px;flex:0 0 128px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:grid;place-items:center;color:#071022;font-weight:700;font-size:22px}
+    h1{margin:0;font-size:26px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:22px;margin-top:22px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+
+    .about p{line-height:1.6;color:#dbe9f6}
+    .meta{display:flex;flex-direction:column;gap:10px}
+    .meta div{display:flex;justify-content:space-between;color:var(--muted)}
+
+    .skills{display:flex;flex-direction:column;gap:10px}
+    .skill{display:flex;flex-direction:column}
+    .bar{height:10px;background:var(--glass);border-radius:99px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7c3aed);width:60%}
+
+    .contact .row{display:flex;gap:10px;margin-bottom:10px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#02121a;text-decoration:none;font-weight:600}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media (max-width:880px){.grid{grid-template-columns:1fr} .avatar{width:96px;height:96px;flex:0 0 96px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar" id="avatar">NB</div>
+      <div>
+        <h1 id="fullName">Nama Lengkap</h1>
+        <p class="lead" id="tagline">Siswa / Pembuat game / Pecandu kopi</p>
+        <p style="margin-top:8px;color:var(--muted);font-size:13px">Lokasi: <span id="location">Kota Kamu</span> • Umur: <span id="age">20</span></p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="card about">
+        <h3 style="margin-top:0">Tentang Aing</h3>
+        <p id="aboutText">Tulis deskripsi singkat tentang dirimu di sini. Contoh: Aing suka ngulik game, nulis cerita, dan ngopi dini hari. Buat kalimat pendek — tegas dan bermakna.</p>
+
+        <section style="margin-top:16px">
+          <h4 style="margin:6px 0">Skill</h4>
+          <div class="skills">
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px"><span>HTML & CSS</span><strong>85%</strong></div>
+              <div class="bar"><i style="width:85%"></i></div>
+            </div>
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px"><span>JavaScript</span><strong>70%</strong></div>
+              <div class="bar"><i style="width:70%"></i></div>
+            </div>
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px"><span>Game Dev (2D)</span><strong>60%</strong></div>
+              <div class="bar"><i style="width:60%"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <section style="margin-top:16px">
+          <h4 style="margin:6px 0">Proyek</h4>
+          <ul style="margin:8px 0 0;padding-left:18px;color:#dbe9f6">
+            <li><strong>Mini Fighting</strong> — Game 2D sekolah (prototype)</li>
+            <li><strong>Quiz TKJ</strong> — Aplikasi tugas sekolah</li>
+            <li><strong>Website Toko</strong> — Frontend sederhana</li>
+          </ul>
+        </section>
+
+      </main>
+
+      <aside class="card contact">
+        <h4 style="margin-top:0">Kontak</h4>
+        <div class="meta">
+          <div><span>Email</span><span id="email">nama@contoh.com</span></div>
+          <div><span>Telepon</span><span id="phone">0812-xxxx-xxxx</span></div>
+          <div><span>GitHub</span><span id="github">github.com/username</span></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <button class="btn" id="copyEmail">Copy Email</button>
+          <a class="btn" href="#" id="downloadCard" style="margin-left:8px">Download vCard</a>
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid rgba(255,255,255,0.04)">
+        <h4 style="margin:6px 0">Quick Bio</h4>
+        <p style="color:var(--muted);font-size:13px">Lahir: <span id="birth">1 Jan 2005</span></p>
+        <p style="color:var(--muted);font-size:13px">Pendidikan: <span id="edu">SMA / Jurusan TKJ</span></p>
+      </aside>
+    </div>
+
+    <footer>
+      Buat cepat di VS Code — simpan file ini sebagai <code>profil.html</code> dan buka di browser.
+    </footer>
+  </div>
+
+  <script>
+    // small helpers: ganti data dengan JS jika mau dinamis
+    const data = {
+      fullName: 'Bang Nama',
+      initials: 'BN',
+      tagline: 'Pembuat game & pecinta kopi malam',
+      location: 'Jakarta',
+      age: '19',
+      about: 'Aing programmer amatir yang nggak modal tapi kreatif. Suka bikin game 2D, nulis cerita, dan ngerusakin bug sampai nangis.',
+      email: 'bang@email.com',
+      phone: '081234567890',
+      github: 'github.com/banguser',
+      birth: '1 Januari 2006',
+      edu: 'SMA — TKJ'
+    }
+
+    document.getElementById('fullName').textContent = data.fullName
+    document.getElementById('avatar').textContent = data.initials
+    document.getElementById('tagline').textContent = data.tagline
+    document.getElementById('location').textContent = data.location
+    document.getElementById('age').textContent = data.age
+    document.getElementById('aboutText').textContent = data.about
+    document.getElementById('email').textContent = data.email
+    document.getElementById('phone').textContent = data.phone
+    document.getElementById('github').textContent = data.github
+    document.getElementById('birth').textContent = data.birth
+    document.getElementById('edu').textContent = data.edu
+
+    document.getElementById('copyEmail').addEventListener('click', ()=>{
+      navigator.clipboard.writeText(data.email).then(()=>{
+        const old = document.getElementById('copyEmail').textContent
+        document.getElementById('copyEmail').textContent = 'Copied!'
+        setTimeout(()=> document.getElementById('copyEmail').textContent = old,1200)
+      })
+    })
+
+    // buat vCard sederhana
+    document.getElementById('downloadCard').addEventListener('click', (e)=>{
+      e.preventDefault()
+      const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${data.fullName}\nEMAIL:${data.email}\nTEL:${data.phone}\nEND:VCARD`
+      const blob = new Blob([vcard], {type:'text/vcard'})
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url; a.download = `${data.fullName.replace(/\s+/g,'_')}.vcf`
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url)
+    })
+  </script>
+</body>
+</html>
